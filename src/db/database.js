@@ -66,3 +66,4 @@ function createDatabase(customDbPath) {
 }
 
 module.exports = { createDatabase };
+

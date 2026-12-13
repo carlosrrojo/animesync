@@ -102,3 +102,4 @@ describe('LibraryStore (SQLite)', () => {
         database.close();
     });
 });
+

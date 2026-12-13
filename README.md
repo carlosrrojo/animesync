@@ -154,3 +154,4 @@ AnimeSync does **not** host, store, or distribute any video files. All catalog m
 ## License
 
 [MIT](LICENSE)
+

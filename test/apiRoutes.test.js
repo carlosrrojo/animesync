@@ -149,3 +149,4 @@ describe('API Routes & Static Serving', () => {
         assert.ok(streamBody.subtitles[0].url.startsWith('/proxy/v1?t='));
     });
 });
+
