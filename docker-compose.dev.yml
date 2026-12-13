@@ -1,0 +1,34 @@
+# ==============================================================================
+# AnimeSync — Local Development Docker Compose (Live Reload)
+# Run with: docker compose -f docker-compose.dev.yml up --build
+# ==============================================================================
+
+services:
+  animesync-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: animesync-dev
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3001}:3001"
+    environment:
+      - NODE_ENV=development
+      - PORT=3001
+      - DB_PATH=/app/data/animesync.db
+      - PROXY_SECRET=${PROXY_SECRET:-dev_proxy_secret_key_for_local_restarts}
+      - ANIME_PROVIDER=${ANIME_PROVIDER:-miruro}
+      - CONSUMET_SOURCE=${CONSUMET_SOURCE:-hianime}
+    volumes:
+      - ./src:/app/src
+      - animesync-dev-data:/app/data
+    command: ["node", "--watch", "src/server.js"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3001/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+
+volumes:
+  animesync-dev-data:

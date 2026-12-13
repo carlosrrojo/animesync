@@ -1,0 +1,32 @@
+{
+  "name": "animesync",
+  "version": "1.0.0",
+  "description": "Self-hosted single-user web application for streaming Japanese anime with EN/ES subtitles",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "NODE_ENV=development node --watch src/server.js",
+    "start": "NODE_ENV=production node src/server.js",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:dev": "docker compose -f docker-compose.dev.yml up --build",
+    "docker:dev:down": "docker compose -f docker-compose.dev.yml down",
+    "migrate:providers": "node scripts/migrate-provider-ids.js",
+    "test": "node --test test/**/*.test.js"
+  },
+  "keywords": [
+    "anime",
+    "self-hosted",
+    "hls",
+    "streaming",
+    "sqlite"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@consumet/extensions": "^1.8.8",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
+  }
+}

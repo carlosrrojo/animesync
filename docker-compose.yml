@@ -1,0 +1,38 @@
+# ==============================================================================
+# AnimeSync — Self-Hosted Docker Compose
+# Quick start: docker compose up -d --build
+# ==============================================================================
+
+services:
+  animesync:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: animesync
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3001}:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - DB_PATH=/app/data/animesync.db
+      - PROXY_SECRET=${PROXY_SECRET:-}
+      - ANIME_PROVIDER=${ANIME_PROVIDER:-miruro}
+      - CONSUMET_SOURCE=${CONSUMET_SOURCE:-hianime}
+      - ALLANIME_PASSPHRASE=${ALLANIME_PASSPHRASE:-}
+    volumes:
+      - animesync-data:/app/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3001/healthz || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  animesync-data:
